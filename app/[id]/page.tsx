@@ -2,30 +2,7 @@
 
 import { useState, useEffect, use } from "react";
 import Link from "next/link";
-
-const destinations = [
-  {
-    id: 1,
-    name: "ハワイ",
-    description: "青い海と白い砂浜！",
-    likes: 10,
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
-  },
-  {
-    id: 2,
-    name: "京都",
-    description: "歴史を感じる古都。",
-    likes: 8,
-    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80",
-  },
-  {
-    id: 3,
-    name: "パリ",
-    description: "芸術と花の都。",
-    likes: 5,
-    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
-  },
-];
+import { Destination, initialDestinations } from "../data";
 
 export default function DetailPage({ params }: { params: Promise<{ id: string }> }) {
   // URLの小包から「数字（ID）」を取り出す！
@@ -33,7 +10,7 @@ export default function DetailPage({ params }: { params: Promise<{ id: string }>
   const targetId = Number(unwrappedParams.id);
 
   // 辞書を「書き換え可能な箱（State）」に変更！最初は今まで通りの固定辞書を入れておく
-  const [allDestination, setAllDestination] = useState(destinations);
+  const [allDestination, setAllDestination] = useState<Destination[]>(initialDestinations);
 
   //  画面が開いた瞬間に、金庫（localStorage）を開ける！
   useEffect(() => {
